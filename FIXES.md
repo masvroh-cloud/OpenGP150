@@ -29,7 +29,6 @@
   - default window 1080x680 (min 1000x660) so it fits 1366x768 / 1280x800 laptops.
   - `sidebar_auto_checked`: sidebar starts collapsed when the window is < 1160 px wide
     (top-bar toggle still works).
-  - `accumulate_knob_drag_norm()`: coarse drag 150 → 400 px per full range (2.67× finer).
   - knob value pill: visible border + `pal.canvas` fill, 64px min width (was invisible/58px).
   - helper gated with `#[cfg(target_os = "windows")]` (eframe's wgpu feature is windows-only
     in this Cargo.toml, so Linux builds failed without the gate — caught by qwen review).
@@ -40,8 +39,11 @@
 - New EXE import table has no VCRUNTIME140.dll (only system DLLs).
 - VM: Windows 11 Enterprise LTSC 26100, Microsoft Basic Display Adapter, test dir with NO
   Mesa/opengl32.dll → Suite starts, renders the Rig UI via DX12 WARP (screenshot saved).
-- Drag test: RVB PreDly 12.0 ms → 8.0 ms for a 12 px drag (~0.33 ms/px vs several ms/px
-  before), preset flags dirty (P001*, Save*).
+- (reverted) knob drag sensitivity 150 → 400 px was tried; upstream integration test
+  `rotary_knob_drag_accumulator_and_input_parser` (tests/gp150_tests.rs:14137) guards the
+  hotfix.2 high-Hz drag feel (250 × 0.5 px frames must reach > 0.80), so CI failed. Coarse
+  sensitivity is back at 150 and `cargo test -p opengp150 --test gp150_tests` passes.
+  Lesson: run `cargo test` before pushing, not just `cargo build`.
 
 ## Still open / ideas
 - Other tabs (Vault / Inspector / MIDI Mapper) not re-checked at narrow widths.

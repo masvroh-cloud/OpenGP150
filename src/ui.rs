@@ -9819,7 +9819,7 @@ fn snap_knob_param(param: &ParamDef, next: f32, fine_step_mode: bool) -> f32 {
 
 /// Accumulates continuous normalized knob drag delta across high-Hz mouse frames (supports vertical + horizontal drag).
 pub fn accumulate_knob_drag_norm(cur_norm: f32, drag_delta: Vec2, fine: bool) -> f32 {
-    let sens = if fine { 520.0 } else { 400.0 };
+    let sens = if fine { 520.0 } else { 150.0 };
     let delta = (-drag_delta.y + drag_delta.x * 0.65) / sens;
     (cur_norm + delta).clamp(0.0, 1.0)
 }
